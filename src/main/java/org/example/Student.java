@@ -1,9 +1,22 @@
 package org.example;
 
-public class Student {
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
+@Component
+public class Student {
+    @Autowired
+    public Student(@Qualifier("pencil") Writer writer) {
+        this.writer = writer;
+    }
+
+    @Value("22")
     private int rollno; //0
-    private Writer writer; //null
+//    @Autowired
+//    @Qualifier("pen")
+    private Writer writer; //new Pen()
 
     public int getRollno() {
         return rollno;
@@ -17,6 +30,8 @@ public class Student {
         return writer;
     }
 
+//    @Autowired
+//    @Qualifier("pencil")
     public void setWriter(Writer writer) {
         this.writer = writer;
     }
